@@ -1,153 +1,213 @@
-# miniOS - 웹 기반 개인 운영체제
+# WebOS - GraphFS 
 
-miniOS는 웹 브라우저에서 실행되는 개인용 운영체제입니다. React와 Express.js를 사용하여 구현되었으며, 디렉토리 구조 시각화, 파일 관리, 암호화 및 전자서명 기능을 제공합니다.
+A local web-based operating system with GraphFS (N:M relationship file system) and file policy management.
 
-## 🚀 주요 기능
+## 🚀 Features
 
-- **디렉토리 구조 시각화**: Obsidian Graph와 유사한 트리 형태의 파일 시스템 시각화
-- **파일 관리**: 파일 업로드, 읽기, 쓰기, 수정 기능
-- **배경 이미지**: 노트북 스타일의 배경 이미지 지원
-- **보안 기능**: 파일 암호화 및 전자서명 (향후 구현 예정)
+### GraphFS (Dynamic Directory Management)
+- **N:M Parent-Child Relationships**: Files can have multiple parents (not just a tree structure)
+- **DAG Structure**: `parent-of` edges form a Directed Acyclic Graph (no cycles allowed)
+- **Multiple Relationship Types**: `parent-of`, `tag`, `ref`, `part-of`
+- **Dynamic Views**: Query-based virtual folders (e.g., `tag:research`, `name:*.txt`)
 
-## 🛠️ 기술 스택
+### File Policy Management
+- **Lifespan Control**: Set start/end times for file access
+- **Print Quotas**: Limit maximum number of prints per file
+- **MIME Type Restrictions**: Control which file types can be accessed
+- **Audit Logging**: All policy changes and prints logged to `/uploads/policy.log`
 
-### 프론트엔드
-- **React** - 사용자 인터페이스
-- **Vite** - 빌드 도구 및 개발 서버
-- **CSS3** - 스타일링
+### Advanced Features
+- **D3 Force-Directed Graph**: Visual representation of file relationships
+- **Print Watermarking**: Automatic watermark addition with user/time/token
+- **Real-time Updates**: Changes reflected immediately across all views
 
-### 백엔드
-- **Node.js** - 서버 런타임
-- **Express.js** - 웹 프레임워크
-- **Multer** - 파일 업로드 처리
-- **CORS** - 크로스 오리진 요청 처리
+## 🛠️ Tech Stack
 
-## 📋 설치 및 실행
+**Frontend**: Vite + React + JavaScript + D3.js  
+**Backend**: Node.js + Express + JavaScript  
+**Storage**: File system only (no database)
 
-### 1. 프로젝트 클론 및 의존성 설치
+## 📋 Quick Start
 
+### Installation
 ```bash
-# 프로젝트 디렉토리로 이동
+# Clone and install dependencies (already done)
 cd miniOS
-
-# 프론트엔드 의존성 설치 (이미 설치되어 있음)
 npm install
-
-# 백엔드 의존성 설치 (이미 설치되어 있음)
-cd server
-npm install
-cd ..
 ```
 
-### 2. 서버 실행
-
-**백엔드 서버 실행:**
+### Run the Application
 ```bash
-cd server
-node server.js
-```
-서버가 `http://localhost:5000`에서 실행됩니다.
-
-**프론트엔드 개발 서버 실행:**
-새 터미널 창에서:
-```bash
+# Start both backend (port 5174) and frontend (port 5173)
 npm run dev
+
+# Or run separately:
+npm run server  # Backend only
+npm run client  # Frontend only
 ```
-프론트엔드가 `http://localhost:5173` (또는 Vite가 표시하는 주소)에서 실행됩니다.
 
-### 3. 브라우저에서 접속
+### Access the Application
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:5174
 
-브라우저에서 `http://localhost:5173`으로 접속하여 miniOS를 사용할 수 있습니다.
-
-## 📁 프로젝트 구조
+## 📁 Project Structure
 
 ```
 miniOS/
-├── public/                 # 정적 파일 (배경 이미지 등)
-│   ├── bgimg.jpg          # 배경 이미지
-│   └── vite.svg
-├── src/                   # React 소스 코드
-│   ├── components/        # React 컴포넌트
-│   │   ├── DirectoryViewer.jsx  # 디렉토리 구조 시각화
-│   │   └── FileOperations.jsx   # 파일 관리 기능
-│   ├── App.jsx           # 메인 앱 컴포넌트
-│   ├── App.css           # 스타일시트
-│   └── main.jsx          # 앱 진입점
-├── server/               # Express.js 백엔드
-│   ├── server.js         # 서버 메인 파일
-│   ├── package.json      # 백엔드 의존성
-│   └── node_modules/     # 백엔드 의존성 패키지
-├── uploads/              # 사용자 업로드 파일 저장소
-├── package.json          # 프론트엔드 의존성
-├── vite.config.js        # Vite 설정
-└── README.md            # 프로젝트 문서
+├── server/
+│   ├── index.js          # Express server with all API endpoints
+│   └── package.json      # Backend dependencies
+├── src/
+│   ├── lib/
+│   │   └── api.js        # API helper functions
+│   ├── components/
+│   │   ├── Files.jsx     # File explorer with tree navigation
+│   │   ├── Graph.jsx     # D3 force-directed graph view
+│   │   └── PolicyPanel.jsx # Policy management interface
+│   ├── App.jsx           # Main application with tabs
+│   ├── App.css           # Styles and utility classes
+│   └── main.jsx          # React entry point
+├── uploads/
+│   ├── files/            # Binary file storage
+│   ├── graph.json        # Objects, edges, and views
+│   └── policy.log        # Audit log (append-only)
+└── public/               # Static assets
 ```
 
-## 🔧 API 엔드포인트
+## 🔧 API Endpoints
 
-### 파일 관리
-- `POST /upload` - 파일 업로드
-- `GET /files` - 디렉토리 구조 조회
-- `GET /file/:fileName` - 파일 내용 읽기
-- `POST /file/:fileName` - 파일 내용 쓰기/수정
+### Graph Operations
+- `GET /api/graph` - Get complete graph structure
+- `POST /api/object` - Create new object (file/dir/view)
+- `POST /api/edge` - Create relationship (with DAG cycle detection)
+- `POST /api/view` - Create dynamic view
+- `GET /api/list/:dirId` - List directory children
+- `GET /api/resolve?path=/a/b` - POSIX-style path resolution
 
-## 🎯 사용 방법
+### File Operations
+- `POST /api/upload` - Upload file (multipart)
+- `GET /api/open/:objId` - Open file (with lifespan check)
 
-### 1. 파일 업로드
-1. "파일 업로드" 섹션에서 파일을 선택
-2. "업로드" 버튼 클릭
-3. 파일이 `/uploads` 폴더에 저장됨
+### Policy Management
+- `POST /api/policy` - Update security policy
+- `POST /api/print` - Request print token (HMAC signed)
 
-### 2. 파일 읽기/쓰기
-1. "파일 읽기/쓰기" 섹션에서 파일 이름 입력
-2. "읽기" 버튼으로 파일 내용 로드
-3. 텍스트 영역에서 내용 수정
-4. "저장" 버튼으로 변경사항 저장
+## 🎯 Usage Examples
 
-### 3. 디렉토리 탐색
-- 왼쪽의 "File System" 패널에서 디렉토리 구조 확인
-- 폴더 아이콘을 클릭하여 디렉토리 열기/닫기
-- 실제 업로드된 파일들이 `uploads` 폴더에 표시됨
+### 1. File with Multiple Parents (A1)
+```javascript
+// Upload a file
+const file = await api.uploadFile(myFile);
 
-## 🔒 보안 기능 (향후 구현 예정)
+// Link it to multiple directories
+await api.createEdge('dir1', file.object.id, 'parent-of');
+await api.createEdge('dir2', file.object.id, 'parent-of');
+await api.createEdge('dir3', file.object.id, 'parent-of');
 
-- **파일 암호화**: AES 암호화를 사용한 파일 보호
-- **전자서명**: RSA 서명을 사용한 파일 무결성 검증
-- **사용자 인증**: 로그인 및 권한 관리
+// Same file accessible via 3 different paths
+```
 
-## 🐛 문제 해결
+### 2. DAG Cycle Prevention (A2)
+```javascript
+// This will fail with "Creating this edge would create a cycle"
+await api.createEdge('childDir', 'parentDir', 'parent-of');
+```
 
-### 백엔드 서버 연결 오류
-- 백엔드 서버가 `http://localhost:5000`에서 실행 중인지 확인
-- 터미널에서 `cd server && node server.js` 실행
+### 3. Dynamic Views (A3)
+```javascript
+// Create a view that shows all files tagged with 'research'
+await api.createView('someDir', 'Research Files', 'tag:research');
+```
 
-### 파일 업로드 실패
-- `/uploads` 폴더가 존재하는지 확인
-- 파일 권한 설정 확인
+### 4. File Upload (A4)
+```javascript
+// File is stored in /uploads/files/ and metadata in graph.json
+const result = await api.uploadFile(file);
+console.log(result.object.size, result.object.mtime);
+```
 
-### CORS 오류
-- 백엔드 서버의 CORS 설정이 올바른지 확인
-- 프론트엔드와 백엔드가 다른 포트에서 실행되는지 확인
+### 5. Lifespan Check (A5)
+```javascript
+// Set expiration date
+await api.updatePolicy(objId, {
+  lifespan: { 
+    start: '2025-01-01T00:00:00', 
+    end: '2025-12-31T23:59:59' 
+  }
+});
 
-## 📝 개발 노트
+// Opening expired file returns HTTP 409
+```
 
-- 현재는 로컬호스트에서만 실행 가능
-- 실제 파일 시스템은 `/uploads` 폴더에만 저장됨
-- 암호화 및 전자서명 기능은 Placeholder로 구현됨
-- 향후 실제 암호화 라이브러리 통합 예정
+### 6. Print Quotas (A6)
+```javascript
+// Set print limit
+await api.updatePolicy(objId, { maxPrints: 1 });
 
-## 🤝 기여하기
+// First print succeeds, second returns HTTP 429
+const token1 = await api.requestPrintToken(objId); // ✅
+const token2 = await api.requestPrintToken(objId); // ❌ 429
+```
 
-1. 프로젝트 포크
-2. 기능 브랜치 생성 (`git checkout -b feature/새기능`)
-3. 변경사항 커밋 (`git commit -am '새 기능 추가'`)
-4. 브랜치에 푸시 (`git push origin feature/새기능`)
-5. Pull Request 생성
+### 7. Audit Logging (A7)
+Every policy change and print action appends a JSON line to `/uploads/policy.log`:
+```json
+{"type":"policy_update","objId":"abc123","secPatch":{"maxPrints":5},"timestamp":"2025-01-08T..."}
+{"type":"print","objId":"abc123","user":"anonymous","remainingPrints":4,"timestamp":"2025-01-08T..."}
+```
 
-## 📄 라이선스
+## 🔒 Security Features
 
-이 프로젝트는 MIT 라이선스 하에 배포됩니다.
+### File Policies
+- **Lifespan**: Automatic access denial for expired files
+- **Print Quotas**: Prevent unlimited printing
+- **MIME Restrictions**: Control file type access
+- **HMAC Tokens**: Cryptographically signed print tokens
+
+### Print Watermarking
+- Canvas-based rendering with overlay watermarks
+- Includes: user, timestamp, token hash
+- Automatic download of watermarked version
+
+## 🐛 Testing the Implementation
+
+### Test A1: Multiple Parents
+1. Upload a file via Files tab
+2. Use "객체 연결" to link it to multiple directories
+3. Verify same object ID appears in different paths
+
+### Test A2: DAG Validation
+1. Create nested directories: A → B → C
+2. Try to link C → A (should fail with cycle error)
+
+### Test A3: Views
+1. Upload files and add tags via policy panel
+2. Create view with expression `tag:research`
+3. Verify filtered results appear
+
+### Test A4-A7: Policy & Print
+1. Set lifespan and maxPrints in Policy tab
+2. Test file access and print functionality
+3. Check `/uploads/policy.log` for audit entries
+
+## 🚀 Development
+
+### Add New Features
+1. **New Relationship Types**: Add to edge creation logic
+2. **Advanced Queries**: Extend view expression parser
+3. **User Authentication**: Add user context to policies
+4. **Encryption**: Implement file-level encryption
+
+### File Structure
+- Backend logic: `server/index.js`
+- Frontend components: `src/components/`
+- API helpers: `src/lib/api.js`
+- Styles: `src/App.css`
+
+## 📄 License
+
+MIT License - Build, modify, and distribute freely.
 
 ---
 
-**miniOS** - 웹에서 만나는 나만의 운영체제 🖥️
+**WebOS GraphFS** - Next-generation file system with graph relationships and policy enforcement 🚀

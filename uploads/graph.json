@@ -1,0 +1,55 @@
+{
+  "objects": [
+    {
+      "id": "root",
+      "type": "dir",
+      "name": "root",
+      "size": 0,
+      "mtime": "2025-09-08T10:52:55.236Z",
+      "xattrs": {}
+    },
+    {
+      "id": "bfa62cf5-95f5-4a3d-a6cc-dcd71b23768a",
+      "type": "file",
+      "name": "AsiaJCIS_2025_pages_187-198.pdf",
+      "size": 427171,
+      "mtime": "2025-09-08T10:53:24.155Z",
+      "xattrs": {
+        "filename": "bfa62cf5-95f5-4a3d-a6cc-dcd71b23768a_AsiaJCIS_2025_pages_187-198.pdf",
+        "mimetype": "application/pdf"
+      }
+    },
+    {
+      "id": "c9677c40-cd4c-4b55-b986-33a8edaa9096",
+      "type": "dir",
+      "name": "test1",
+      "size": 0,
+      "mtime": "2025-09-08T10:53:30.059Z",
+      "xattrs": {}
+    }
+  ],
+  "edges": [
+    {
+      "id": "c1f3f095-b8db-4d8d-82d6-ce7cd90c4d02",
+      "parent": "root",
+      "child": "bfa62cf5-95f5-4a3d-a6cc-dcd71b23768a",
+      "rel": "parent-of",
+      "name": ""
+    },
+    {
+      "id": "1149a377-cc06-4dac-870f-f8c6a25473e8",
+      "parent": "root",
+      "child": "c9677c40-cd4c-4b55-b986-33a8edaa9096",
+      "rel": "parent-of",
+      "name": ""
+    }
+  ],
+  "views": [
+    {
+      "id": "387ebffa-504f-4f73-b942-64cd8151b0a7",
+      "dirId": "root",
+      "name": "newview",
+      "expr": "tag:research, name:*.txt"
+    }
+  ]
+}
