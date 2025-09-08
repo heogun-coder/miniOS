@@ -1,0 +1,70 @@
+/* 기존 스타일 제거 및 전체 화면 배경 설정 */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* 스크롤바 제거 */
+}
+
+.os-background {
+  width: 100%;
+  height: 100%;
+  background-image: url('/bgimg.jpg'); /* public 폴더의 bgimg.jpg 사용 */
+  background-size: cover; /* 배경 이미지가 전체를 덮도록 설정 */
+  background-position: center; /* 이미지를 중앙에 배치 */
+  background-repeat: no-repeat; /* 이미지 반복 없음 */
+  display: flex; /* 자식 요소를 가운데 정렬하기 위함 */
+  justify-content: center; /* 수평 가운데 정렬 */
+  align-items: center; /* 수직 가운데 정렬 */
+  position: relative; /* 자식 요소의 위치 지정을 위함 */
+}
+
+.os-container {
+  /* 여기에 OS 컨텐츠를 위한 스타일을 추가합니다. */
+  width: 90%; /* 예시: 너비 90% */
+  height: 90%; /* 예시: 높이 90% */
+  background-color: rgba(255, 255, 255, 0.7); /* 반투명 배경 */
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  overflow: hidden; /* 컨텐츠가 넘칠 경우 숨김 */
+}
+
+/* 아래는 기존 .logo, .card 등의 스타일이 있다면 제거하거나 필요에 따라 수정합니다. */
+/* ... existing code ...
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+*/
